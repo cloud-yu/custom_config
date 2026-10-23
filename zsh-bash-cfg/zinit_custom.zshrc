@@ -23,8 +23,8 @@ fi
 source "${ZINIT}"
 
 # remove zinit's alias, which conflict with z.lua and zoxide
-zinit ice depth"1" atinit"unalias zi zini zpl zplg"
-zinit light romkatv/powerlevel10k
+#zinit ice depth"1"
+#zinit light romkatv/powerlevel10k
 
 local GH_RAW_URL='https://raw.githubusercontent.com'
 
@@ -50,6 +50,8 @@ zinit light "${ZINIT[SNIPPETS_DIR]}/pztm-completion"
 #zinit ice atload"fast-theme free >/dev/null 2>&1" depth"1" blockf lucid
 zinit ice depth"1"
 zinit light zdharma-continuum/fast-syntax-highlighting
+
+unalias zi zini zpl zplg
 
 # set history
 HISTSIZE=10000
@@ -104,4 +106,6 @@ if $(type zoxide >/dev/null); then
 fi
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
-[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+#[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+
+eval "$(starship init zsh)"
